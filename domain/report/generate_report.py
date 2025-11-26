@@ -1,0 +1,2 @@
+class GenerateReport:
+    pass
