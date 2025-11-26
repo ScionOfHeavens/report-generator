@@ -12,10 +12,8 @@ if __name__  == "__main__":
                         epilog='Text at the bottom of help')
 
     parser.add_argument('--files', nargs='+')
-    parser.add_argument('--report', nargs=1)
-    # args = vars(parser.parse_args(sys.argv))
-    lstring = r'--files C:\Users\webda\Downloads\employees1.csv C:\Users\webda\Downloads\employees2.csv --report performance'.split()
-    args = vars(parser.parse_args(lstring))
-    table, indecies = EmploeePerfomanceReportGenerator().generate(GenerateEmploeeReport(args["files"], args["report"][0]))
+    parser.add_argument('--report')
+    args = parser.parse_args()
+    table, indecies = EmploeePerfomanceReportGenerator().generate(GenerateEmploeeReport(args.files, args.report))
     values = zip(indecies, table['performance'])
     print(tabulate(values, headers=["position", "performance"]))
